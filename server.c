@@ -4,15 +4,20 @@
 #include <sys/socket.h>
 #include <netdb.h>
 
-#define PORT_NO "8000"
 #define BACKLOG 5
+
+typedef enum {
+    TCP,    
+    UDP,
+    RAW
+} TransferProto;
 
 /*
  * TODO: implement the server yourself.
  * Should create a TCP socket, bind it to `port`, listen, and accept/handle clients.
  * Return 0 on success, non-zero on failure.
  */
-int run_server()
+int run_server(TransferProto transfer_proto, char *port_no)
 {
     /* Placeholder so the program links. Replace with your socket code. */
 
@@ -66,8 +71,7 @@ int run_server()
     // explicitly cast to struct addrinfo
     *addr_info = (struct addrinfo) {
         .ai_family = PF_INET, 
-        .ai_socktype = SOCK_RAW
-        // .ai_protocol = IPPROTO_RAW
+        .ai_socktype = SOCK_
     };
 
     // 
@@ -92,6 +96,10 @@ int run_server()
     if (listen(raw_socket, BACKLOG) != 0) {
         opt = "listen";
         goto failure;
+    }
+
+    while(1) {
+        tcp_socket = 
     }
 
 failure:
@@ -119,11 +127,20 @@ failure:
 
 int main(int argc, char *argv[])
 {
+    TransferProto transfer_proto = TCP;
+    char *port_no = "8000";
 
+    if (argc == 2) {
+        transfer_proto = atoi(argv[0]);
+    } else if (argc == 3) {
+        transfer_proto = atoi(argv[0]);
+        port_no = argv[1];
+    } else if (argc > 3) {
+        fprintf("Too many arguments supplied. Please only (optionally) provide transfer proto and port number.\n");
+    }
+    printf("Starting server on port %s\n", port_no);
 
-    printf("Starting server on port %s\n", PORT_NO);
-
-    int status = run_server();
+    int status = run_server(transfer_proto, port_no);
     if (status != 0) {
         fprintf(stderr, "Server exited with error %d\n", status);
         return EXIT_FAILURE;
