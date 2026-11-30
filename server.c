@@ -1,4 +1,6 @@
+#include <cstdlib>
 #include <fcntl.h>   // For open() and O_* flags
+#include <netinet/in.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/socket.h>
@@ -7,17 +9,17 @@
 #define BACKLOG 5
 
 typedef enum {
-    TCP,    
+    TCP,
     UDP,
     RAW
-} TransferProto;
+} ProtocolType;
 
 /*
  * TODO: implement the server yourself.
  * Should create a TCP socket, bind it to `port`, listen, and accept/handle clients.
  * Return 0 on success, non-zero on failure.
  */
-int run_server(TransferProto transfer_proto, char *port_no)
+int run_server(ProtocolType protocol_type, char *port_no)
 {
     /* Placeholder so the program links. Replace with your socket code. */
 
@@ -68,26 +70,41 @@ int run_server(TransferProto transfer_proto, char *port_no)
 
     // Casting the point to a struct is necessary: calloc returns void pointer,
     // which subsequent methods cannot interpret correctly without it being
-    // explicitly cast to struct addrinfo
-    *addr_info = (struct addrinfo) {
-        .ai_family = PF_INET, 
-        .ai_socktype = SOCK_
-    };
+    // explicitly cast to struct addrinfo    
+    int socket_type;
+    int transfer_protocol;
 
-    // 
-    int c = getaddrinfo("127.0.0.1", PORT_NO, addr_info, &res);
-    if (c != 0) {
-        printf("Error creating address info: %d\n", c);
-        return EXIT_FAILURE;
-    } else {
-        printf("Successfully creating addrinfo\n");
+    if (protocol_type == TCP) {
+        socket_type = SOCK_STREAM;
+        transfer_protocol = IPPROTO_TCP;
+    } else if (protocol_type == UDP) {
+        socket_type = SOCK_DGRAM;
+        transfer_protocol = IPPROTO_UDP;
+    } else if (protocol_type == RAW) {
+        // Not implemented
+        printf("Protocol type RAW not yet supported.\n");
+        goto clean_up;
+    }
+    
+    *addr_info = (struct addrinfo) {
+        .ai_family = PF_INET,
+        .ai_socktype = socket_type,
+        .ai_protocol = transfer_protocol
+    };
+    
+    char *opt = NULL;
+    if (getaddrinfo("127.0.0.1", port_no, addr_info, &res) != 0) {
+        opt = "getaddrinfo";
+        goto failure;
     }
 
-    // AF_INET, SOCKET_RAW, ??
-    int raw_socket = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
-    printf("socket: %d\n", raw_socket);
+    int s;
+    if ((s = socket(res->ai_family, res->ai_socktype, res->ai_protocol)) == -1) {
+        opt = "socket";
+        goto failure;
+    }
+    printf("socket: %d\n", s);
 
-    char *opt = NULL;
     if (bind(raw_socket, res->ai_addr, res->ai_addrlen) != 0) {
         opt = "bind";
         goto failure;
@@ -102,12 +119,16 @@ int run_server(TransferProto transfer_proto, char *port_no)
         tcp_socket = 
     }
 
+    int exit_code = EXIT_SUCCESS;
+
 failure:
     if (opt != NULL) {
         // TODO: Insert which operation failed by writing your own custom logging function
         perror("Operation failed");
+        exit_code = EXIT_FAILURE;
     }
 
+clean_up:
     free(addr_info);
     free(res);
 
@@ -122,25 +143,31 @@ failure:
     // The server, upon receiving a packet, will send an ack back to the client, which indicates that the packet was successfully received.
     // The packet is then written into the server socket's recv buffer.
 
-    return 0;
+    return exit_code;
 }
+
+
 
 int main(int argc, char *argv[])
 {
-    TransferProto transfer_proto = TCP;
+    ProtocolType protocol_type;
     char *port_no = "8000";
 
+    // Initialized to 0, will be TCP by default (see switch)
+    int user_input_proto;
+
     if (argc == 2) {
-        transfer_proto = atoi(argv[0]);
+        protocol_type = atoi(argv[0]);
     } else if (argc == 3) {
-        transfer_proto = atoi(argv[0]);
+        protocol_type = atoi(argv[0]);
         port_no = argv[1];
     } else if (argc > 3) {
-        fprintf("Too many arguments supplied. Please only (optionally) provide transfer proto and port number.\n");
+        printf("Too many arguments supplied. Please only (optionally) provide transfer proto and port number.\n");
     }
+
     printf("Starting server on port %s\n", port_no);
 
-    int status = run_server(transfer_proto, port_no);
+    int status = run_server(protocol_type, port_no);
     if (status != 0) {
         fprintf(stderr, "Server exited with error %d\n", status);
         return EXIT_FAILURE;
