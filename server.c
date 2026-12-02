@@ -14,6 +14,26 @@ typedef enum {
     RAW
 } ProtocolType;
 
+int run_server_with_tcp(int socket_fd, struct addrinfo *res) {
+
+    int tcp_socket;
+
+    if (bind(socket_fd, res->ai_addr, res->ai_addrlen) != 0) {
+        return -1;
+    }
+
+    if (listen(socket_fd, BACKLOG) != 0) {
+        return -1;
+    }
+
+    while(1) {
+        tcp_socket = accept(socket_fd)
+    }
+
+    return 0;
+
+}
+
 /*
  * TODO: implement the server yourself.
  * Should create a TCP socket, bind it to `port`, listen, and accept/handle clients.
@@ -36,14 +56,6 @@ int run_server(ProtocolType protocol_type, char *port_no)
     // If we use protocl 255, IPPROTO_RAW, that lets us send things, 
     // but blocks us from receiving. We need both on the server socket.
     // int raw_socket = socket(PF_INET, SOCK_RAW, 253);
-    
-    // Import the addr_info struct (do you even need to import?)
-    // Get the size of such a struct
-
-    // This is what's happening: I don't really understand C structs
-    // My point is to allocate space for my pointer, of size addrinfo so that it is able to fit it
-    // Particularly, I thnk you can assign what malloc returns to the addr info pointer you have, something like:
-    printf("test\n");
 
     // Variables which are not malloc'd will be forgotten after leaving scope. They
     // are popped off of the stack as soon as the scope is left.
@@ -98,26 +110,12 @@ int run_server(ProtocolType protocol_type, char *port_no)
         goto failure;
     }
 
-    int s;
-    if ((s = socket(res->ai_family, res->ai_socktype, res->ai_protocol)) == -1) {
+    int socket_fd;
+    if ((socket_fd = socket(res->ai_family, res->ai_socktype, res->ai_protocol)) == -1) {
         opt = "socket";
         goto failure;
     }
-    printf("socket: %d\n", s);
-
-    if (bind(raw_socket, res->ai_addr, res->ai_addrlen) != 0) {
-        opt = "bind";
-        goto failure;
-    }
-
-    if (listen(raw_socket, BACKLOG) != 0) {
-        opt = "listen";
-        goto failure;
-    }
-
-    while(1) {
-        tcp_socket = 
-    }
+    printf("socket: %d\n", socket_fd);
 
     int exit_code = EXIT_SUCCESS;
 
