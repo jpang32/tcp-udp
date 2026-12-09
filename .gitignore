@@ -3,4 +3,5 @@
 
 *.dSYM/
 
-server
+/server
+build/
