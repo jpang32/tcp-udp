@@ -1,4 +1,4 @@
-#include "src/server/c/mock_tcp_server.h"
+#include "src/server/c/mock_server_handler.h"
 #include "../src/server/c/server.h"
 
 #include <stdlib.h>

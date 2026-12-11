@@ -1,4 +1,4 @@
-#include "tcp_server.h"
+#include "server_handler.h"
 #include <netinet/in.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -54,6 +54,8 @@ int run_server_with_tcp(int socket_fd, struct addrinfo *res) {
     int digits;
     int bytes_read = 0;
     while(1) {
+        // This has a separate address and port from the original
+        // socket: how are they defined?
         tcp_socket = accept(socket_fd, res->ai_addr, &(res->ai_addrlen));
 
         // Receive incoming message length
