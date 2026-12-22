@@ -1,0 +1,1 @@
+Your task is to write the code for the firmware on the Pico microcontrollers which takes in data and sends it over a socket to the GPU.
