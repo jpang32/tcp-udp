@@ -1,33 +1,33 @@
+-- START AGENT PROTOCOL README.md --
+
 # Agent Protocol
 
-This folder defines how agents communicate with each other and with the project owner while working in this repository.
+This folder defines how agents communicate with each other and the lead agent within this project.
+Each agent MUST follow the instructions in this README.md file.
 
 ## Communication
 
-- Agents state what they are doing, what they changed, and what is still open, in plain words.
+- When communicating with the lead agent, make sure to communicate back when tasks are completed, so that the lead agent can continue once all agents are done finishing their tasks.
+- If blocked on a specific task, i.e., you are uncertain about the best design choice or unclear about a particular feature, attempt to resolve it by communicating with your teammates. In the event that you are unable to resolve it with your teammates, raise it to the lead agent, who will then either attempt to resolve it itself, or raise the issue with me, the user.
 - Hand-offs between agents name the files, commands, or results the next agent needs. Do not assume the next agent has read the conversation.
-- When an agent is blocked, it says what is blocked, what it tried, and what would unblock it.
-- Bugs found in project scripts are reported, not fixed, unless the owner asks for the fix. See [ADR 0001](../docs/adr/0001-learning-project-no-auto-fix.md).
+- When an agent is blocked, it says what is blocked, what it tried, and what would help unblock it.
 
-## Logs
+## Writing to the ADR
 
-- The [changelog](../CHANGELOG.md) records what features or bug fixes were implenented from the user's perspective. This should only contain changes which the user would actually care about - it should not be changed whenever there are refactors, tests being added, changes to the developer workflow, etc. Agents will contribute to this changelog independently on their own branches, before being merged into a collective feature branch which will consolidate those changes into one entry in the changelog.
-- The [design records](../docs/adr/README.md) record project-level design decisions. This file is specifically for me, the engineer, to record why I decided on specific decisions. I likely will tell you to edit the file, but the main purpose of it is for me to be able to explain to various stakeholders why specific decisions about the project were made by me.
-- The [agent decision log](agent-decision-log.md) records the reasoning and choices agents made while doing the work, including choices they made on their own and why. (Details described below)
+Any time there is a significant architectural design decision made by you, write an entry of it as a log to the docs/adr folder by reading the docs/adr/README.md and docs/adr/template.md files at the root of this repo.
 
-#### Instructions for Agent Decision Log
+Each agent should put a placeholder number for each ADR they make, like XXXX, so that the lead agent can later edit them as they are merged in and prevent conflicts between numbers. Name the file `XXXX-short-title.md`, using a short hyphenated title.
 
-Every time a conclusive design decision is implemented, it must be recorded in the [agent decision log](agent-decision-log.md). This log is separate from the changelog and design logs and specifically records those changes which were made by one or more agents, along with the reasoning behind the decision.
+## Where you may edit files
 
-The specific purpose of this log is to have an auditing system for the decisions made over time by agents. Chronology is important. Put an emphasis on brevity and accuracy.
+- While implementing your task from the task list, edit only files in your own folder.
+- When you make an architectural design decision, write it to `docs/adr/` as described above. This is the only other place you may edit while implementing your task.
+- Edit files outside your scope only when resolving merge conflicts while rebasing onto the feature branch.
 
-Record an entry in the agent decision log when an agent:
+## Worktrees and branching
 
-- chooses between approaches, or picks a default the owner did not specify;
-- decides not to do something that was asked, or to do it differently;
-- finds a bug or risk and decides how to handle it;
-- hands work to another agent or stops work.
+When picking up a task from the task list provided by the lead agent, you must create a new worktree with its own branch named according to the task you are carrying out.
 
-Add entries at the top of the log, newest first. Use the entry format in that file.
+Before reporting your task as completed, you must rebase your branch against the feature branch created by the lead agent. The lead agent tells you the feature branch name when it assigns your task. Once done, you can report to the lead as completed.
 
-These logs should NOT be edited UNLESS one of the entries is a recording of work in-flight and is there for continuity's sake - in that case, once progress has been made on that particular item, the record can be updated such that it reflects new decisions that you have made. Do NOT leave outdated information in the log. Mark items that are "In Flight" as such.
+-- END AGENT PROTOCOL README.md --

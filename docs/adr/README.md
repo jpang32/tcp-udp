@@ -14,4 +14,4 @@ These are [Architecture Decision Records (ADRs)](https://adr.github.io/), the co
 
 | No. | Title | Status |
 |-----|-------|--------|
-| [0001](0001-learning-project-no-auto-fix.md) | Learning project: report bugs, do not auto-fix them | Accepted |
+
