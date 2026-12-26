@@ -1,4 +1,4 @@
-# XXXX. Run the monitor as a child process of the TUI
+# 0009. Run the monitor as a child process of the TUI
 
 - **Status:** Accepted
 - **Date:** 2026-12-26

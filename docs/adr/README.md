@@ -23,3 +23,5 @@ These are [Architecture Decision Records (ADRs)](https://adr.github.io/), the co
 | [0006](0006-use-cuda-on-nvidia-gpus.md) | Use CUDA on NVIDIA GPUs | Accepted | jpang32 |
 | [0007](0007-mock-nvml-for-the-demo.md) | Mock libnvidia-ml for the demo | Accepted | orchestrator |
 | [0008](0008-monitor-to-tui-text-lines.md) | Send metrics from the monitor to the TUI as text lines | Accepted | orchestrator |
+| [0009](0009-run-monitor-as-child-process.md) | Run the monitor as a child process of the TUI | Accepted | terminal |
+| [0010](0010-show-power-draw-first.md) | Show GPU power draw as the first metric | Accepted | jpang32 |
