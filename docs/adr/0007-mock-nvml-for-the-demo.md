@@ -1,4 +1,4 @@
-# XXXX. Mock libnvidia-ml for the demo
+# 0007. Mock libnvidia-ml for the demo
 
 - **Status:** Accepted
 - **Date:** 2026-12-26

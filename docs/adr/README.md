@@ -21,3 +21,5 @@ These are [Architecture Decision Records (ADRs)](https://adr.github.io/), the co
 | [0004](0004-mimic-hardware-with-wokwi.md) | Mimic hardware with the Wokwi Custom Chips API | Accepted | jpang32 |
 | [0005](0005-use-ftxui-for-the-tui.md) | Use FTXUI for the TUI | Accepted | jpang32 |
 | [0006](0006-use-cuda-on-nvidia-gpus.md) | Use CUDA on NVIDIA GPUs | Accepted | jpang32 |
+| [0007](0007-mock-nvml-for-the-demo.md) | Mock libnvidia-ml for the demo | Accepted | orchestrator |
+| [0008](0008-monitor-to-tui-text-lines.md) | Send metrics from the monitor to the TUI as text lines | Accepted | orchestrator |

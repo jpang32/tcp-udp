@@ -1,4 +1,4 @@
-# XXXX. Send metrics from the monitor to the TUI as text lines
+# 0008. Send metrics from the monitor to the TUI as text lines
 
 - **Status:** Accepted
 - **Date:** 2026-12-26
