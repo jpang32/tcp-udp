@@ -2768,15 +2768,15 @@
       "type_id" : 18
     },
     {
-      "background_type" : 4,
       "border_tixels" : "73AB46C3-CC2B-4AF2-8D07-57F968343D83",
       "content_tixels" : "41A6DE2D-4F4F-4115-8138-9D8DD12AC530",
       "doc_ref" : "E8BEFB23-2421-4A43-B736-8793BB5F085F",
       "frame_anchor_ref" : "D353B920-3DF4-4B67-A866-49063D3CE57C",
-      "frame_size" : "67,23",
+      "frame_size" : "80,24",
       "model_text" : "D4DDD1DC-1E8F-45D5-9356-7F047AC9BF41",
       "name" : "Rectangle 1",
       "object_id" : "952503A9-1175-4AE9-8F80-6BBAE3FE6CEE",
+      "origin" : "-13,-4",
       "position_refs" : [
         "D353B920-3DF4-4B67-A866-49063D3CE57C",
         "147F48A2-79ED-46B3-A0D4-953DFCF50DE3",

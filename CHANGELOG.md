@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format follows Keep a Changelog, and this project uses Semantic Versioning.
 
-## [0.1.0] 2026-12-24
+## [0.1.0] - 2026-12-24
 
 ### Added
 - C client that connects to the local hostname on port 8000 and sends each stdin line with a three-digit length prefix (`src/client/c/client.c`).

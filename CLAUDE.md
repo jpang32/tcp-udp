@@ -1,18 +1,19 @@
-@firmware/AGENTS.md
-@kernel/AGENTS.md
-@monitor/AGENTS.md
-@terminal/AGENTS.md
+@README.md
+@.claude/agents/firmware.md
+@.claude/agents/kernel.md
+@.claude/agents/monitor.md
+@.claude/agents/terminal.md
 
 ## Agent Teams
 
-This project is built such that a separate agent handles a different part of the system.
+This project is built such that a separate agent handles a different part of the system, as part of an agent team.
 The main session, which reads this md file, is the orchestrator that assigns tasks to agents.
 
 Your task, after I give you the description of a feature that I would like to implement:
 1. Clarify anything about the feature that is unclear from my description.
 2. Come up with a general plan for design. Feel free to use design diagrams along with the text you send me in the session in order to clarify your approach. Consider various design trade-offs, and explain why you chose the design you did.
 3. After everything is clarified and I have signed off, create a new feature branch named according to the feature we are attempting to implement. This is the branch where everything will be merged after agents are done with their tasks.
-4. Determine which parts of the system need to be changed. Spawn 1 agent for each part of the system that needs to be altered. The descriptions for each agent are indicated by the AGENTS.md file within each directory noting that part of the system.
+4. Determine which parts of the system need to be changed. Spawn 1 agent for each part of the system that needs to be altered. The description for each agent is its file in `.claude/agents/` (e.g. `firmware.md` for the `firmware/` directory).
 5. Begin to delegate tasks to those agents. Tell each agent the name of the feature branch from step 3, which is the branch it must rebase onto before reporting its work as done. You should expect that they will write back to you when they cannot resolve a design or implementation question amongst themselves.
 6. If agents have clarifying questions, use your best judgment to resolve the issue. When the answer to the question requires a design decision, or clarification about the feature, surface the question to me.
 7. Continue to delegate as necessary until all agents have reported back to you that their task is finished.

@@ -20,7 +20,7 @@ Each agent should put a placeholder number for each ADR they make, like XXXX, so
 
 ## Where you may edit files
 
-- While implementing your task from the task list, edit only files in your own folder.
+- While implementing your task from the task list, edit only files in the folder which shares the same name as your agent.
 - When you make an architectural design decision, write it to `docs/adr/` as described above. This is the only other place you may edit while implementing your task.
 - Edit files outside your scope only when resolving merge conflicts while rebasing onto the feature branch.
 
