@@ -30,4 +30,12 @@ When picking up a task from the task list provided by the lead agent, you must c
 
 Before reporting your task as completed, you must rebase your branch against the feature branch created by the lead agent. The lead agent tells you the feature branch name when it assigns your task. Once done, you can report to the lead as completed.
 
+## Ending a task
+
+When you are done with a task, report a summary of the key features you have implemented to the lead agent.
+
+- You must include all key features related to the task which you carried out, which the lead agent gave you. 
+- If a particular part of the codebase changed due to needing a different configuration, or as the result of a side effect of implementing the feature, include it as in a different section named "small details".
+- Report all relevant implementation and design details to the lead agent. The lead agent should know about anything that will be relevant to the future of the codebase, including architectural patterns, new libraries being used, etc.
+
 -- END AGENT PROTOCOL README.md --
