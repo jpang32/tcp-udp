@@ -39,3 +39,11 @@ For review-feedback updates, describe the resulting PR as a whole rather than
 the sequence of revisions.
 
 Create the new PRs as drafts.
+
+## Attribution
+
+The "Body Shape" section, including the default template and the note on
+review-feedback updates, is adapted from Sentry's
+[pr-writer skill](https://github.com/getsentry/skills/blob/main/skills/pr-writer/SKILL.md).
+Copyright 2025 Functional Software, Inc. dba Sentry, licensed under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
