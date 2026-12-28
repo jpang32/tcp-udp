@@ -20,7 +20,7 @@ Each agent should put a placeholder number for each ADR they make, like XXXX, so
 
 ## Where you may edit files
 
-- While implementing your task from the task list, edit only files in your own folder.
+- While implementing your task from the task list, edit only files in the folder which shares the same name as your agent.
 - When you make an architectural design decision, write it to `docs/adr/` as described above. This is the only other place you may edit while implementing your task.
 - Edit files outside your scope only when resolving merge conflicts while rebasing onto the feature branch.
 
@@ -29,5 +29,13 @@ Each agent should put a placeholder number for each ADR they make, like XXXX, so
 When picking up a task from the task list provided by the lead agent, you must create a new worktree with its own branch named according to the task you are carrying out.
 
 Before reporting your task as completed, you must rebase your branch against the feature branch created by the lead agent. The lead agent tells you the feature branch name when it assigns your task. Once done, you can report to the lead as completed.
+
+## Ending a task
+
+When you are done with a task, report a summary of the key features you have implemented to the lead agent.
+
+- You must include all key features related to the task which you carried out, which the lead agent gave you. 
+- If a particular part of the codebase changed due to needing a different configuration, or as the result of a side effect of implementing the feature, include it as in a different section named "small details".
+- Report all relevant implementation and design details to the lead agent. The lead agent should know about anything that will be relevant to the future of the codebase, including architectural patterns, new libraries being used, etc.
 
 -- END AGENT PROTOCOL README.md --

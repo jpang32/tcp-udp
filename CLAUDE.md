@@ -1,22 +1,29 @@
-@firmware/AGENTS.md
-@kernel/AGENTS.md
-@monitor/AGENTS.md
-@terminal/AGENTS.md
+@README.md
+@.claude/agents/firmware.md
+@.claude/agents/kernel.md
+@.claude/agents/monitor.md
+@.claude/agents/terminal.md
 
 ## Agent Teams
 
-This project is built such that a separate agent handles a different part of the system.
+This project is built such that a separate agent handles a different part of the system, as part of an agent team.
 The main session, which reads this md file, is the orchestrator that assigns tasks to agents.
 
 Your task, after I give you the description of a feature that I would like to implement:
 1. Clarify anything about the feature that is unclear from my description.
 2. Come up with a general plan for design. Feel free to use design diagrams along with the text you send me in the session in order to clarify your approach. Consider various design trade-offs, and explain why you chose the design you did.
 3. After everything is clarified and I have signed off, create a new feature branch named according to the feature we are attempting to implement. This is the branch where everything will be merged after agents are done with their tasks.
-4. Determine which parts of the system need to be changed. Spawn 1 agent for each part of the system that needs to be altered. The descriptions for each agent are indicated by the AGENTS.md file within each directory noting that part of the system.
+4. Determine which parts of the system need to be changed. Spawn 1 agent for each part of the system that needs to be altered. The description for each agent is its file in `.claude/agents/` (e.g. `firmware.md` for the `firmware/` directory).
 5. Begin to delegate tasks to those agents. Tell each agent the name of the feature branch from step 3, which is the branch it must rebase onto before reporting its work as done. You should expect that they will write back to you when they cannot resolve a design or implementation question amongst themselves.
 6. If agents have clarifying questions, use your best judgment to resolve the issue. When the answer to the question requires a design decision, or clarification about the feature, surface the question to me.
 7. Continue to delegate as necessary until all agents have reported back to you that their task is finished.
-8. Once an agent has reported that its work has finished, merge that work into the feature branch. Make sure to update the placeholder values for the ADR numbers in the log, so that they are sequential with one another, continuing from the last non-placeholder log value. Rename each matching ADR file from `XXXX-short-title.md` to its final number, and update the ADR index in `docs/adr/README.md`. Repeat until all agents have finished and all work is merged into the feature branch. Note that agents are told to rebase onto the feature branch before marking their work as done. If one of the agents reports finished, but there are still merge conflicts when merging their work, it may mean there was a race condition with another agent - in this case, tell that agent to rebase once more and resolve any conflicts, marking their task as finished after doing so.
+8. Once an agent has reported that its work has finished:
+
+8a. Merge that work into the feature branch. If one of the agents reports finished, but there are still merge conflicts when merging their work, it may mean there was a race condition with another agent - in this case, tell that agent to rebase once more and resolve any conflicts, marking their task as finished after doing so.
+8b. Gather the work summary from each agent and place it in a temporary file named `temp-pr-summary.md`. This will be used later when you write the actual PR description.
+8c. Make sure to update the placeholder values for the ADR numbers in the log, so that they are sequential with one another, continuing from the last non-placeholder log value. Rename each matching ADR file from `XXXX-short-title.md` to its final number, and update the ADR index in `docs/adr/README.md`.
+
+Repeat until all agents have finished and all work is merged into the feature branch. Note that agents are told to rebase onto the feature branch before marking their work as done.
 9. Update the CHANGELOG.md to reflect the work that was done by the agents, with a correct date and version. Follow the "Changelog versioning" section below to choose the version and date. The CHANGELOG.md records what features or bug fixes were implemented from the user's perspective. This should only contain changes which the user would actually care about - it should not be changed whenever there are refactors, tests being added, changes to the developer workflow, etc.
 10. Do a final pass of all of the changes, fixing any bugs and making sure that the changes are stylistically consistent. The Makefile can guide you as to how to compile the program, should you want to do any debugging / testing.
 

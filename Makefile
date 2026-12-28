@@ -14,7 +14,7 @@ STRUCT_SRCS = struct_practice.c
 SERVER_DEBUG_TARGET = server_debug
 STRUCT_DEBUG_TARGET = struct_practice_debug
 
-.PHONY: all run clean debug
+.PHONY: all run clean debug gpu-monitor gpu-tui demo
 
 # Default goal: build everything with the normal flags.
 all: $(SERVER_TARGET) $(STRUCT_TARGET)
@@ -42,3 +42,17 @@ $(STRUCT_DEBUG_TARGET): $(STRUCT_SRCS)
 
 clean:
 	rm -f $(SERVER_TARGET) $(STRUCT_TARGET) $(SERVER_DEBUG_TARGET) $(STRUCT_DEBUG_TARGET)
+	rm -rf monitor/build terminal/build
+
+# GPU power monitor (C, mock NVML) and TUI (C++, FTXUI). Each folder has its own
+# build file.
+gpu-monitor:
+	$(MAKE) -C monitor
+
+gpu-tui:
+	cmake -S terminal -B terminal/build
+	cmake --build terminal/build
+
+# Run the TUI on simulated data.
+demo: gpu-monitor gpu-tui
+	./terminal/build/gpu-tui monitor/build/monitor
